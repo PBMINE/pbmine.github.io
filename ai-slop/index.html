@@ -1,114 +1,322 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pbmine - Personal Page</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7d927f">
+  <meta name="description" content="pbmine's System 7-inspired personal desktop and AI capability test.">
+  <title>pbmine — PB System 7</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="desktop">
-        <!-- Menu Bar -->
-        <div class="menu-bar">
-            <div class="pb-logo">PB</div>
-            <div class="menu-item" id="menu-file">
-                File
-                <div class="dropdown-menu" id="dropdown-file">
-                    <div class="dropdown-item" data-action="open-about">Open About...</div>
-                    <div class="dropdown-item" data-action="open-project">Open Project...</div>
-                    <div class="dropdown-item" data-action="open-system">About This System</div>
-                </div>
-            </div>
+  <main class="desktop" id="desktop">
+    <header class="menu-bar" aria-label="Menu bar">
+      <div class="menu-wrap brand-wrap">
+        <button class="brand-button menu-trigger" type="button" data-menu-trigger="menu-pb" aria-haspopup="true" aria-expanded="false" aria-label="PB menu">PB</button>
+        <div class="dropdown-menu" id="menu-pb" role="menu" hidden>
+          <button class="dropdown-item" type="button" role="menuitem" data-command="open-about">About This Macintosh…</button>
+          <div class="menu-separator" role="separator"></div>
+          <button class="dropdown-item" type="button" role="menuitem" data-command="open-control">Control Panels</button>
+          <button class="dropdown-item" type="button" role="menuitem" data-command="open-calculator">Calculator</button>
+          <button class="dropdown-item" type="button" role="menuitem" data-command="open-notes">SimpleText</button>
+          <div class="menu-separator" role="separator"></div>
+          <button class="dropdown-item" type="button" role="menuitem" data-command="sleep">Sleep…</button>
         </div>
+      </div>
 
-        <!-- Desktop Icons -->
-        <div class="desktop-icon" id="icon-about" style="left: 20px; top: 80px;">
-            <div class="icon-image">💾</div>
-            <div class="icon-label">About pbmine</div>
+      <nav class="menu-nav" aria-label="System menus">
+        <div class="menu-wrap">
+          <button class="menu-trigger" type="button" data-menu-trigger="menu-file" aria-haspopup="true" aria-expanded="false">File</button>
+          <div class="dropdown-menu" id="menu-file" role="menu" hidden>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="open-notes">Open SimpleText</button>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="open-disk">Open Macintosh HD</button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="close-front">Close Window</button>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="close-all">Close All Windows</button>
+          </div>
         </div>
-
-        <div class="desktop-icon" id="icon-project" style="left: 20px; top: 180px;">
-            <div class="icon-image">🎮</div>
-            <div class="icon-label">The Overgrown</div>
+        <div class="menu-wrap">
+          <button class="menu-trigger" type="button" data-menu-trigger="menu-edit" aria-haspopup="true" aria-expanded="false">Edit</button>
+          <div class="dropdown-menu" id="menu-edit" role="menu" hidden>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="edit-undo">Undo</button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="edit-cut">Cut</button>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="edit-copy">Copy</button>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="edit-paste">Paste</button>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="edit-select-all">Select All</button>
+          </div>
         </div>
-
-        <div class="desktop-icon" id="icon-system" style="left: 20px; top: 280px;">
-            <div class="icon-image">🖥️</div>
-            <div class="icon-label">About System</div>
+        <div class="menu-wrap">
+          <button class="menu-trigger" type="button" data-menu-trigger="menu-view" aria-haspopup="true" aria-expanded="false">View</button>
+          <div class="dropdown-menu" id="menu-view" role="menu" hidden>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="arrange-icons">Arrange by Name</button>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="toggle-icons">Hide Desktop Icons</button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="refresh-clock">Refresh Clock</button>
+          </div>
         </div>
-
-        <!-- About Window -->
-        <div class="window visible" id="window-about" style="left: 150px; top: 80px;">
-            <div class="title-bar" data-window="about">
-                <div class="title-bar-text">About pbmine</div>
-                <div class="title-bar-controls">
-                    <div class="window-button close" data-action="close"></div>
-                </div>
-            </div>
-            <div class="window-content">
-                <h2>About Myself</h2>
-                <p>Welcome to my Personal page!</p>
-                <p>I like coding and stuff, I mostly use Lua for my projects.</p>
-                
-                <div class="inset-panel">
-                    <span class="status-badge">Developer</span>
-                    <span class="status-badge">Lua Expert</span>
-                    <span class="status-badge">Game Dev</span>
-                </div>
-            </div>
+        <div class="menu-wrap">
+          <button class="menu-trigger" type="button" data-menu-trigger="menu-special" aria-haspopup="true" aria-expanded="false">Special</button>
+          <div class="dropdown-menu" id="menu-special" role="menu" hidden>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="empty-trash">Empty Trash…</button>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="open-clock">Date &amp; Time</button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="dropdown-item" type="button" role="menuitem" data-command="sleep">Sleep…</button>
+          </div>
         </div>
+      </nav>
 
-        <!-- Project Window -->
-        <div class="window visible" id="window-project" style="left: 200px; top: 280px;">
-            <div class="title-bar" data-window="project">
-                <div class="title-bar-text">The Overgrown</div>
-                <div class="title-bar-controls">
-                    <div class="window-button close" data-action="close"></div>
-                </div>
-            </div>
-            <div class="window-content">
-                <h2>My Roblox Game</h2>
-                <p>I'm currently working on The Overgrown - it is still in pre-alpha.</p>
-                <p>But it has been a great pre-alpha so far!</p>
-                
-                <div class="inset-panel">
-                    <span class="status-badge">Pre-Alpha</span>
-                    <span class="status-badge">Roblox</span>
-                    <span class="status-badge">Active Dev</span>
-                </div>
-                
-                <button class="mac-button" id="view-project">View Project</button>
-                <button class="mac-button" id="learn-more">Learn More</button>
-            </div>
+      <div class="menu-title">PB System 7.0</div>
+      <time class="menu-clock" id="menu-clock" aria-label="Current local time"></time>
+    </header>
+
+    <section class="desktop-space wallpaper-green" id="desktop-space" aria-label="Desktop">
+      <div class="desktop-icons" id="desktop-icons" aria-label="Desktop items">
+        <button class="desktop-icon" type="button" data-open-window="window-disk" data-name="Macintosh HD">
+          <span class="desktop-icon-art icon-disk" aria-hidden="true"><span></span></span>
+          <span class="icon-label">Macintosh HD</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open-window="window-about" data-name="About pbmine">
+          <span class="desktop-icon-art icon-document" aria-hidden="true"><span>PB</span></span>
+          <span class="icon-label">About pbmine</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open-window="window-project" data-name="The Overgrown">
+          <span class="desktop-icon-art icon-game" aria-hidden="true"><span>OG</span></span>
+          <span class="icon-label">The Overgrown</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open-window="window-notes" data-name="SimpleText">
+          <span class="desktop-icon-art icon-notes" aria-hidden="true"><span>≡</span></span>
+          <span class="icon-label">SimpleText</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open-window="window-calculator" data-name="Calculator">
+          <span class="desktop-icon-art icon-calculator" aria-hidden="true"><span>+</span></span>
+          <span class="icon-label">Calculator</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open-window="window-control" data-name="Control Panels">
+          <span class="desktop-icon-art icon-control" aria-hidden="true"><span>⚙</span></span>
+          <span class="icon-label">Control Panels</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open-window="window-system" data-name="About This System">
+          <span class="desktop-icon-art icon-computer" aria-hidden="true"><span></span></span>
+          <span class="icon-label">About This System</span>
+        </button>
+      </div>
+
+      <section class="window is-open" id="window-disk" aria-labelledby="title-disk" style="--window-left: 190px; --window-top: 58px; --window-width: 470px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close Macintosh HD"></button>
+          <h1 class="title-bar-text" id="title-disk">Macintosh HD</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content finder-content">
+          <div class="finder-toolbar"><span class="mini-disk" aria-hidden="true"></span><strong>Macintosh HD</strong><span class="finder-count">7 items</span></div>
+          <div class="finder-grid">
+            <button class="finder-item" type="button" data-open-window="window-about"><span class="finder-art finder-folder">▰</span><span>About pbmine</span></button>
+            <button class="finder-item" type="button" data-open-window="window-project"><span class="finder-art finder-folder">▰</span><span>The Overgrown</span></button>
+            <button class="finder-item" type="button" data-open-window="window-notes"><span class="finder-art finder-document">TXT</span><span>SimpleText</span></button>
+            <button class="finder-item" type="button" data-open-window="window-calculator"><span class="finder-art finder-app">＋</span><span>Calculator</span></button>
+            <button class="finder-item" type="button" data-open-window="window-control"><span class="finder-art finder-app">⚙</span><span>Control Panels</span></button>
+            <button class="finder-item" type="button" data-open-window="window-system"><span class="finder-art finder-app">PB</span><span>About This System</span></button>
+            <button class="finder-item" type="button" data-open-window="window-trash"><span class="finder-art finder-trash">▤</span><span>Trash</span></button>
+          </div>
+          <div class="finder-footer">7 items · 64 KB available (a System 7-inspired desktop simulation)</div>
         </div>
+      </section>
 
-        <!-- About System Window -->
-        <div class="window" id="window-system" style="left: 250px; top: 150px;">
-            <div class="title-bar" data-window="system">
-                <div class="title-bar-text">About This System</div>
-                <div class="title-bar-controls">
-                    <div class="window-button close" data-action="close"></div>
-                </div>
-            </div>
-            <div class="window-content">
-                <h2>PB System 7.0</h2>
-
-                <img src="./basset.gif">
-                
-                <div class="inset-panel">
-                    <p><strong>System Software:</strong> PB OS 7.0</p>
-                    <p><strong>Built with:</strong> TypeScript & HTML5</p>
-                    <p><strong>Memory:</strong> 64KB Free</p>
-                    <p><strong>Created by:</strong> pbmine</p>
-                </div>
-                
-                <p style="margin-top: 12px;">© 2025 pbmine. All rights reserved.</p>
-                <p>A retro-styled personal portfolio inspired by classic Macintosh System 7.</p>
-                
-                <button class="mac-button" onclick="this.closest('.window').classList.remove('visible')">OK</button>
-            </div>
+      <section class="window" id="window-about" aria-labelledby="title-about" hidden style="--window-left: 178px; --window-top: 46px; --window-width: 390px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close About pbmine"></button>
+          <h1 class="title-bar-text" id="title-about">About pbmine</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content">
+          <div class="window-heading">
+            <div class="profile-mark" aria-hidden="true">PB</div>
+            <div><h2>About Myself</h2><p class="muted">A small corner of the internet.</p></div>
+          </div>
+          <p>Welcome to my personal page!</p>
+          <p>I like coding, and I mostly use Lua for my projects.</p>
+          <div class="inset-panel" aria-label="Interests">
+            <span class="status-badge">Developer</span><span class="status-badge">Lua</span><span class="status-badge">Game Dev</span>
+          </div>
+          <p class="window-footnote">Double-click a desktop icon to open it. Drag a title bar to move a window.</p>
         </div>
-    </div>
-    <script src="script.js"></script>
+      </section>
+
+      <section class="window" id="window-project" aria-labelledby="title-project" hidden style="--window-left: 250px; --window-top: 240px; --window-width: 390px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close The Overgrown"></button>
+          <h1 class="title-bar-text" id="title-project">The Overgrown</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content">
+          <div class="project-kicker"><span class="project-glyph" aria-hidden="true">OG</span><span>Roblox game project</span></div>
+          <h2>My Roblox Game</h2>
+          <p><strong>The Overgrown</strong> is a Roblox game currently in pre-alpha.</p>
+          <p>It has been a fun project so far!</p>
+          <div class="inset-panel"><span class="status-badge">Pre-Alpha</span><span class="status-badge">Roblox</span><span class="status-badge">In Development</span></div>
+          <div class="button-row">
+            <button class="mac-button" id="view-project" type="button">View Project</button>
+            <button class="mac-button" id="learn-more" type="button" aria-expanded="false" aria-controls="project-details">Learn More</button>
+          </div>
+          <div class="project-details" id="project-details" hidden><p>No public project description has been added here yet. This section is ready for a short overview, screenshots, or development notes.</p></div>
+        </div>
+      </section>
+
+      <section class="window" id="window-notes" aria-labelledby="title-notes" hidden style="--window-left: 285px; --window-top: 95px; --window-width: 430px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close SimpleText"></button>
+          <h1 class="title-bar-text" id="title-notes">SimpleText — Untitled</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content notes-content">
+          <div class="document-toolbar"><span>Plain Text</span><span id="notes-status" role="status">Saved locally</span></div>
+          <label class="visually-hidden" for="notes-editor">SimpleText document</label>
+          <textarea id="notes-editor" spellcheck="true" placeholder="Type something here…"></textarea>
+          <p class="small-print">Your note is saved in this browser on this device. It is not uploaded anywhere.</p>
+        </div>
+      </section>
+
+      <section class="window calculator-window" id="window-calculator" aria-labelledby="title-calculator" hidden style="--window-left: 360px; --window-top: 100px; --window-width: 250px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close Calculator"></button>
+          <h1 class="title-bar-text" id="title-calculator">Calculator</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content calculator-content">
+          <output class="calculator-display" id="calculator-display" aria-live="polite">0</output>
+          <div class="calculator-grid" id="calculator-keys">
+            <button class="calc-key calc-function" data-calc="clear">C</button>
+            <button class="calc-key calc-function" data-calc="sign">±</button>
+            <button class="calc-key calc-function" data-calc="percent">%</button>
+            <button class="calc-key calc-operator" data-calc="divide">÷</button>
+            <button class="calc-key" data-digit="7">7</button><button class="calc-key" data-digit="8">8</button><button class="calc-key" data-digit="9">9</button><button class="calc-key calc-operator" data-calc="multiply">×</button>
+            <button class="calc-key" data-digit="4">4</button><button class="calc-key" data-digit="5">5</button><button class="calc-key" data-digit="6">6</button><button class="calc-key calc-operator" data-calc="subtract">−</button>
+            <button class="calc-key" data-digit="1">1</button><button class="calc-key" data-digit="2">2</button><button class="calc-key" data-digit="3">3</button><button class="calc-key calc-operator" data-calc="add">+</button>
+            <button class="calc-key calc-zero" data-digit="0">0</button><button class="calc-key" data-calc="decimal">.</button><button class="calc-key calc-operator" data-calc="equals">=</button>
+          </div>
+          <p class="small-print">You can also use your keyboard's number and operator keys.</p>
+        </div>
+      </section>
+
+      <section class="window" id="window-control" aria-labelledby="title-control" hidden style="--window-left: 305px; --window-top: 75px; --window-width: 420px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close Control Panels"></button>
+          <h1 class="title-bar-text" id="title-control">Control Panels</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content control-content">
+          <div class="control-section">
+            <h2>Desktop Pattern</h2>
+            <p class="muted">Choose a desktop color and pattern.</p>
+            <div class="wallpaper-options" role="group" aria-label="Desktop wallpaper">
+              <button class="wallpaper-choice wallpaper-choice-green is-selected" type="button" data-wallpaper="green" aria-pressed="true"><span></span>Green</button>
+              <button class="wallpaper-choice wallpaper-choice-blue" type="button" data-wallpaper="blue" aria-pressed="false"><span></span>Blue</button>
+              <button class="wallpaper-choice wallpaper-choice-purple" type="button" data-wallpaper="purple" aria-pressed="false"><span></span>Purple</button>
+              <button class="wallpaper-choice wallpaper-choice-gray" type="button" data-wallpaper="gray" aria-pressed="false"><span></span>Platinum</button>
+            </div>
+          </div>
+          <div class="control-section">
+            <h2>Clock</h2>
+            <label class="setting-row"><span>24-hour clock</span><input id="clock-24h" type="checkbox"></label>
+          </div>
+          <div class="control-section">
+            <h2>Desktop Behavior</h2>
+            <label class="setting-row"><span>Reduce window animations</span><input id="reduce-motion" type="checkbox"></label>
+            <label class="setting-row"><span>Show desktop icons</span><input id="show-icons-setting" type="checkbox" checked></label>
+          </div>
+          <p class="small-print">Settings are remembered in this browser where local storage is available.</p>
+        </div>
+      </section>
+
+      <section class="window" id="window-clock" aria-labelledby="title-clock" hidden style="--window-left: 430px; --window-top: 150px; --window-width: 285px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close Date and Time"></button>
+          <h1 class="title-bar-text" id="title-clock">Date &amp; Time</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content clock-content">
+          <div class="clock-face" aria-hidden="true"><span id="clock-face-time">--:--</span></div>
+          <p class="clock-date" id="clock-date">Loading date…</p>
+          <p class="muted">Local time from your device.</p>
+        </div>
+      </section>
+
+      <section class="window" id="window-trash" aria-labelledby="title-trash" hidden style="--window-left: 385px; --window-top: 180px; --window-width: 300px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close Trash"></button>
+          <h1 class="title-bar-text" id="title-trash">Trash</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content trash-content">
+          <div class="trash-illustration" aria-hidden="true">▤</div>
+          <p id="trash-message">The Trash is empty.</p>
+          <p class="small-print">This is a desktop simulation. No files on your device are deleted.</p>
+          <div class="button-row button-row-end"><button class="mac-button" id="empty-trash-button" type="button">Empty Trash</button></div>
+        </div>
+      </section>
+
+      <section class="window" id="window-system" aria-labelledby="title-system" hidden style="--window-left: 275px; --window-top: 55px; --window-width: 470px;">
+        <header class="title-bar">
+          <button class="window-close" type="button" data-window-action="close" aria-label="Close About This System"></button>
+          <h1 class="title-bar-text" id="title-system">About This System</h1>
+          <button class="window-zoom" type="button" data-window-action="zoom" aria-label="Zoom window"></button>
+        </header>
+        <div class="window-content system-content">
+          <div class="system-identity">
+            <div class="system-logo" aria-hidden="true"><span>PB</span><i></i></div>
+            <div><h2>PB System 7.0</h2><p class="muted">A System 7-inspired personal desktop.</p></div>
+          </div>
+          <div class="inset-panel system-specs">
+            <p><strong>System Software:</strong> PB OS 7.0</p>
+            <p><strong>Built with:</strong> HTML, CSS &amp; JavaScript</p>
+            <p><strong>Memory:</strong> 64 KB free <span class="muted">(retro desktop joke)</span></p>
+            <p><strong>Created by:</strong> pbmine</p>
+          </div>
+          <section class="inset-panel ai-evaluation" aria-labelledby="ai-evaluation-title">
+            <h3 id="ai-evaluation-title">AI Capability Test</h3>
+            <p>This page is part of a recurring test of AI capabilities. The test will be conducted at least once every year to evaluate AI performance and track how capabilities change over time.</p>
+          </section>
+          <section class="ai-lineage" aria-labelledby="ai-lineage-title">
+            <h3 id="ai-lineage-title">AI Test Lineage</h3>
+            <p class="muted timeline-intro">A small history of the page and the AI generations involved in its evolution.</p>
+            <ol class="timeline">
+              <li class="timeline-entry"><time datetime="2026-01-08">08 Jan 2026</time><div><strong>Original page — GPT-5.2 era</strong><p>The first retro-styled personal page was committed to GitHub. The original commit added 837 lines in <code>ai-slop/main.html</code>.</p><a href="https://github.com/PBMINE/pbmine.github.io/commit/cc79162d5f1d5c970f5c50da372a5a5f51c9d51f" target="_blank" rel="noopener noreferrer">View original commit ↗</a></div></li>
+              <li class="timeline-entry"><time datetime="2026-12-14">14 Dec 2026</time><div><strong>Modernization — GPT-6</strong><p>The page was reorganized into separate HTML, CSS and JavaScript files, with improved accessibility and interaction. The annual AI evaluation notice was added.</p></div></li>
+              <li class="timeline-entry"><time>At least annually</time><div><strong>Next capability evaluations</strong><p>Future AI generations will revisit the project. Code quality, reasoning, reliability and implementation will be compared with earlier editions.</p></div></li>
+            </ol>
+            <p class="timeline-note">Model labels describe the project's test history; GitHub commit metadata does not independently identify the exact model used.</p>
+          </section>
+          <p class="copyright">© <span id="current-year">2026</span> pbmine. All rights reserved.</p>
+          <p class="muted">Inspired by the look and feel of classic Macintosh System 7.</p>
+          <div class="button-row button-row-end"><button class="mac-button" type="button" data-window-action="close">OK</button></div>
+        </div>
+      </section>
+
+      <div class="sleep-screen" id="sleep-screen" hidden>
+        <div class="sleep-card">
+          <div class="sleep-mark">PB</div>
+          <h2>Good night.</h2>
+          <p>PB System 7.0 is asleep.</p>
+          <button class="mac-button" id="wake-button" type="button">Wake Up</button>
+        </div>
+      </div>
+
+      <div class="desktop-status" aria-live="polite">
+        <span class="status-led"></span><span>Finder</span><span class="status-divider">·</span><span id="desktop-status-text">Ready</span>
+      </div>
+      <button class="trash-desktop-icon" type="button" data-open-window="window-trash" aria-label="Open Trash">
+        <span class="trash-can" aria-hidden="true">▤</span><span>Trash</span>
+      </button>
+    </section>
+  </main>
+
+  <dialog class="notice-dialog" id="notice-dialog" aria-labelledby="notice-title">
+    <form method="dialog">
+      <header class="title-bar dialog-title-bar"><span class="dialog-title-mark" aria-hidden="true"></span><h2 class="title-bar-text" id="notice-title">PB System 7.0</h2><span class="title-bar-spacer"></span></header>
+      <div class="window-content"><p id="notice-message">This action is not available.</p><div class="button-row button-row-end"><button class="mac-button" value="ok">OK</button></div></div>
+    </form>
+  </dialog>
 </body>
 </html>
